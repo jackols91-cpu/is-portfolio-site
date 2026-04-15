@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real Estate Underwriter | Jackson Olsen</title>
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #111c36;
+      color: #e8e8e8;
+      min-height: 100vh;
+    }
+
+    /* ===== Top Nav ===== */
+    .top-nav {
+      background-color: #0d1527;
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 2px solid #c9a84c;
+    }
+
+    .top-nav a {
+      color: #c9a84c;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+
+    .top-nav a:hover { color: #e8c96a; }
+
+    .top-nav .back-link {
+      color: #aac4e8;
+      font-size: 0.9rem;
+    }
+
+    .top-nav .back-link:hover { color: #c9a84c; }
+
+    /* ===== Header ===== */
+    header {
+      background: linear-gradient(135deg, #1a2744 0%, #0d1527 100%);
+      padding: 48px 28px 40px;
+      text-align: center;
+      border-bottom: 3px solid #c9a84c;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      color: #c9a84c;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #aac4e8;
+      font-size: 1rem;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ===== Main Layout ===== */
+    .app-wrapper {
+      max-width: 1200px;
+      margin: 36px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* ===== Input Panel ===== */
+    .input-panel {
+      background-color: #1a2744;
+      border: 1px solid #2e4170;
+      border-radius: 10px;
+      padding: 28px;
+    }
+
+    .input-panel h2 {
+      color: #c9a84c;
+      font-size: 1.15rem;
+      margin-bottom: 22px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-bottom: 1px solid #2e4170;
+      padding-bottom: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: #aac4e8;
+      margin-bottom: 5px;
+      letter-spacing: 0.02em;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 9px 12px;
+      background-color: #0d1527;
+      border: 1px solid #2e4170;
+      border-radius: 5px;
+      color: #e8e8e8;
+      font-size: 0.97rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: #c9a84c;
+    }
+
+    .form-divider {
+      border: none;
+      border-top: 1px solid #2e4170;
+      margin: 18px 0;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      color: #c9a84c;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      margin-bottom: 12px;
+      margin-top: 6px;
+    }
+
+    .calc-btn {
+      width: 100%;
+      padding: 13px;
+      background-color: #c9a84c;
+      color: #0d1527;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 8px;
+      text-transform: uppercase;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .calc-btn:hover { background-color: #e8c96a; }
+    .calc-btn:active { transform: scale(0.98); }
+
+    /* ===== Output Panel ===== */
+    .output-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .output-panel h2 {
+      color: #c9a84c;
+      font-size: 1.15rem;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-bottom: 1px solid #2e4170;
+      padding-bottom: 10px;
+    }
+
+    .results-card {
+      background-color: #1a2744;
+      border: 1px solid #2e4170;
+      border-radius: 10px;
+      padding: 28px;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .result-item {
+      background-color: #0d1527;
+      border: 1px solid #2e4170;
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+
+    .result-item.highlight {
+      border-color: #c9a84c;
+      background-color: #111c36;
+    }
+
+    .result-label {
+      font-size: 0.75rem;
+      color: #aac4e8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 5px;
+    }
+
+    .result-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #e8e8e8;
+    }
+
+    .result-item.highlight .result-value {
+      color: #c9a84c;
+    }
+
+    .result-value.positive { color: #5cb85c; }
+    .result-value.negative { color: #e05252; }
+
+    /* ===== Year-by-Year Table ===== */
+    .table-card {
+      background-color: #1a2744;
+      border: 1px solid #2e4170;
+      border-radius: 10px;
+      padding: 28px;
+      overflow-x: auto;
+    }
+
+    .table-card h2 {
+      color: #c9a84c;
+      font-size: 1.15rem;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-bottom: 1px solid #2e4170;
+      padding-bottom: 10px;
+    }
+
+    #cashflow-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    #cashflow-table th {
+      background-color: #c9a84c;
+      color: #0d1527;
+      padding: 10px 12px;
+      text-align: right;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    #cashflow-table th:first-child { text-align: center; }
+
+    #cashflow-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #2e4170;
+      text-align: right;
+      color: #d0d8e8;
+    }
+
+    #cashflow-table td:first-child {
+      text-align: center;
+      color: #c9a84c;
+      font-weight: 600;
+    }
+
+    #cashflow-table tr:nth-child(even) { background-color: #0d1527; }
+    #cashflow-table tr:nth-child(odd)  { background-color: #111c36; }
+    #cashflow-table tr:hover           { background-color: #1e2f55; }
+
+    #cashflow-table .sale-row {
+      background-color: #1a2f1a !important;
+      color: #5cb85c;
+      font-weight: 600;
+    }
+
+    #cashflow-table .sale-row td { color: #5cb85c; }
+
+    /* ===== Placeholder state ===== */
+    .placeholder-msg {
+      color: #4a5a7a;
+      font-style: italic;
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 0.95rem;
+    }
+
+    /* ===== Disclaimer ===== */
+    .disclaimer {
+      max-width: 1200px;
+      margin: 0 auto 40px;
+      padding: 16px 28px;
+      background-color: #0d1527;
+      border-top: 1px solid #2e4170;
+      border-radius: 0 0 8px 8px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #5a6a8a;
+      line-height: 1.5;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 820px) {
+      .app-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .results-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <div class="top-nav">
+    <a href="index.html">Home</a>
+    <a href="resume.html">Resume</a>
+    <a href="scratch.html" class="back-link">&larr; Golf Page</a>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <h1>Real Estate Underwriter</h1>
+    <p>Enter your deal assumptions below to generate a levered cash flow analysis, IRR estimate, equity multiple, and year-by-year projections.</p>
+  </header>
+
+  <!-- App Layout -->
+  <div class="app-wrapper">
+
+    <!-- ===== Input Panel ===== -->
+    <div class="input-panel">
+      <h2>Deal Assumptions</h2>
+
+      <div class="section-label">Property &amp; Income</div>
+
+      <div class="form-group">
+        <label for="purchasePrice">Purchase Price ($)</label>
+        <input type="number" id="purchasePrice" value="5000000" min="0" step="50000" />
+      </div>
+
+      <div class="form-group">
+        <label for="numUnits">Number of Units</label>
+        <input type="number" id="numUnits" value="20" min="1" step="1" />
+      </div>
+
+      <div class="form-group">
+        <label for="monthlyRent">Monthly Rent Per Unit ($)</label>
+        <input type="number" id="monthlyRent" value="1500" min="0" step="50" />
+      </div>
+
+      <div class="form-group">
+        <label for="vacancyRate">Vacancy Rate (%)</label>
+        <input type="number" id="vacancyRate" value="5" min="0" max="100" step="0.5" />
+      </div>
+
+      <div class="form-group">
+        <label for="opexRatio">Operating Expense Ratio (% of EGI)</label>
+        <input type="number" id="opexRatio" value="35" min="0" max="100" step="1" />
+      </div>
+
+      <div class="form-group">
+        <label for="rentGrowth">Annual Rent Growth (%)</label>
+        <input type="number" id="rentGrowth" value="3" min="0" max="30" step="0.5" />
+      </div>
+
+      <hr class="form-divider" />
+      <div class="section-label">Financing</div>
+
+      <div class="form-group">
+        <label for="ltv">Loan-to-Value (%)</label>
+        <input type="number" id="ltv" value="65" min="0" max="100" step="1" />
+      </div>
+
+      <div class="form-group">
+        <label for="interestRate">Interest Rate (%)</label>
+        <input type="number" id="interestRate" value="6.5" min="0" max="30" step="0.1" />
+      </div>
+
+      <div class="form-group">
+        <label for="amortPeriod">Amortization Period (years)</label>
+        <input type="number" id="amortPeriod" value="30" min="1" max="50" step="1" />
+      </div>
+
+      <hr class="form-divider" />
+      <div class="section-label">Exit &amp; Hold</div>
+
+      <div class="form-group">
+        <label for="holdPeriod">Hold Period (years)</label>
+        <input type="number" id="holdPeriod" value="5" min="1" max="30" step="1" />
+      </div>
+
+      <div class="form-group">
+        <label for="exitCapRate">Exit Cap Rate (%)</label>
+        <input type="number" id="exitCapRate" value="5.5" min="0.1" max="30" step="0.1" />
+      </div>
+
+      <button class="calc-btn" onclick="calculate()">Calculate Returns</button>
+    </div>
+
+    <!-- ===== Output Panel ===== -->
+    <div class="output-panel">
+
+      <div class="results-card">
+        <h2>Analysis Results</h2>
+        <div id="results-content">
+          <p class="placeholder-msg">Enter your assumptions and click "Calculate Returns" to see the analysis.</p>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <h2>Year-by-Year Cash Flows</h2>
+        <div id="table-content">
+          <p class="placeholder-msg">Cash flow table will appear here after calculation.</p>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /app-wrapper -->
+
+  <div class="disclaimer">
+    This is a simplified back-of-envelope model for educational purposes only. Not investment advice.
+    IRR is approximated using Newton-Raphson iteration on the levered cash flow stream. Results depend
+    entirely on the assumptions entered and should not be relied upon for any investment decision.
+  </div>
+
+  <script>
+    // ============================================================
+    //  Utility: format numbers as currency or percentage
+    // ============================================================
+    function fmt(n, decimals = 0) {
+      return n.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    }
+
+    function fmtCurrency(n, decimals = 0) {
+      const abs = Math.abs(n);
+      const sign = n < 0 ? '-' : '';
+      return sign + '$' + abs.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    }
+
+    function fmtPct(n, decimals = 2) {
+      return n.toFixed(decimals) + '%';
+    }
+
+    // ============================================================
+    //  Monthly mortgage payment (standard amortization formula)
+    // ============================================================
+    function monthlyPayment(principal, annualRate, years) {
+      const r = annualRate / 12;
+      const n = years * 12;
+      if (r === 0) return principal / n;
+      return principal * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+    }
+
+    // ============================================================
+    //  Remaining loan balance after `periodYears` years
+    // ============================================================
+    function remainingBalance(principal, annualRate, amortYears, periodYears) {
+      const r = annualRate / 12;
+      const totalPayments = amortYears * 12;
+      const paymentsMade  = periodYears * 12;
+      const mp = monthlyPayment(principal, annualRate, amortYears);
+      if (r === 0) return principal - mp * paymentsMade;
+      return principal * Math.pow(1 + r, paymentsMade) - mp * (Math.pow(1 + r, paymentsMade) - 1) / r;
+    }
+
+    // ============================================================
+    //  NPV of a cash flow stream at rate r
+    // ============================================================
+    function npv(rate, cashFlows) {
+      return cashFlows.reduce((acc, cf, t) => acc + cf / Math.pow(1 + rate, t), 0);
+    }
+
+    // ============================================================
+    //  dNPV/dr  — derivative used in Newton-Raphson
+    // ============================================================
+    function dnpv(rate, cashFlows) {
+      return cashFlows.reduce((acc, cf, t) => acc - t * cf / Math.pow(1 + rate, t + 1), 0);
+    }
+
+    // ============================================================
+    //  IRR via Newton-Raphson
+    //  cashFlows[0] is typically negative (equity invested)
+    // ============================================================
+    function calcIRR(cashFlows, guess = 0.10, maxIter = 1000, tol = 1e-8) {
+      let r = guess;
+      for (let i = 0; i < maxIter; i++) {
+        const f  = npv(r, cashFlows);
+        const df = dnpv(r, cashFlows);
+        if (Math.abs(df) < 1e-12) break;           // avoid divide-by-zero
+        const rNew = r - f / df;
+        if (Math.abs(rNew - r) < tol) return rNew;
+        r = rNew;
+        // Keep r in a reasonable range to avoid divergence
+        if (r < -0.999) r = -0.999;
+        if (r > 100)    r = 100;
+      }
+      // Try a bisection fallback between -99% and 1000% if Newton-Raphson didn't converge
+      return bisectionIRR(cashFlows) ;
+    }
+
+    function bisectionIRR(cashFlows, lo = -0.999, hi = 10.0, maxIter = 200, tol = 1e-8) {
+      let fLo = npv(lo, cashFlows);
+      let fHi = npv(hi, cashFlows);
+      // If signs don't differ, IRR may not exist in range — return NaN
+      if (fLo * fHi > 0) return NaN;
+      for (let i = 0; i < maxIter; i++) {
+        const mid = (lo + hi) / 2;
+        const fMid = npv(mid, cashFlows);
+        if (Math.abs(fMid) < tol || (hi - lo) / 2 < tol) return mid;
+        if (fLo * fMid < 0) { hi = mid; fHi = fMid; }
+        else                 { lo = mid; fLo = fMid; }
+      }
+      return (lo + hi) / 2;
+    }
+
+    // ============================================================
+    //  Main calculation function
+    // ============================================================
+    function calculate() {
+      // --- Read inputs ---
+      const purchasePrice = parseFloat(document.getElementById('purchasePrice').value);
+      const numUnits      = parseFloat(document.getElementById('numUnits').value);
+      const monthlyRent   = parseFloat(document.getElementById('monthlyRent').value);
+      const vacancyPct    = parseFloat(document.getElementById('vacancyRate').value)  / 100;
+      const opexPct       = parseFloat(document.getElementById('opexRatio').value)    / 100;
+      const rentGrowthPct = parseFloat(document.getElementById('rentGrowth').value)   / 100;
+      const ltvPct        = parseFloat(document.getElementById('ltv').value)          / 100;
+      const intRate       = parseFloat(document.getElementById('interestRate').value) / 100;
+      const amortYears    = parseFloat(document.getElementById('amortPeriod').value);
+      const holdPeriod    = parseFloat(document.getElementById('holdPeriod').value);
+      const exitCapPct    = parseFloat(document.getElementById('exitCapRate').value)  / 100;
+
+      // --- Validate basic inputs ---
+      if ([purchasePrice, numUnits, monthlyRent, vacancyPct, opexPct, rentGrowthPct,
+           ltvPct, intRate, amortYears, holdPeriod, exitCapPct].some(v => isNaN(v) || v < 0)) {
+        document.getElementById('results-content').innerHTML =
+          '<p style="color:#e05252;font-weight:600;text-align:center;padding:24px;">Please ensure all inputs are valid positive numbers.</p>';
+        document.getElementById('table-content').innerHTML = '';
+        return;
+      }
+
+      // -------- Year 1 Income & NOI --------
+      const gpi  = numUnits * monthlyRent * 12;           // Gross Potential Income
+      const egi  = gpi * (1 - vacancyPct);                // Effective Gross Income
+      const noi1 = egi * (1 - opexPct);                   // Year 1 NOI
+
+      // -------- Going-in Cap Rate --------
+      const goingInCap = noi1 / purchasePrice;
+
+      // -------- Financing --------
+      const loanAmount = purchasePrice * ltvPct;
+      const equity     = purchasePrice - loanAmount;
+      const mp         = monthlyPayment(loanAmount, intRate, amortYears);
+      const annualDS   = mp * 12;                          // Annual Debt Service
+
+      // -------- Year 1 Levered CF & CoC --------
+      const cf1   = noi1 - annualDS;
+      const coc1  = cf1 / equity;
+
+      // -------- Build year-by-year cash flow stream --------
+      // cashFlows[0] = -equity (initial outlay)
+      // cashFlows[1..hold] = levered CF each year
+      // cashFlows[hold] += net sale proceeds (added to final year CF)
+
+      const cashFlows = [-equity];
+      const tableRows = [];
+
+      let cumulativeCF = -equity;
+
+      for (let yr = 1; yr <= holdPeriod; yr++) {
+        // NOI grows with rent growth
+        const noiYr = noi1 * Math.pow(1 + rentGrowthPct, yr - 1);
+        const cfYr  = noiYr - annualDS;
+
+        let saleProceeds = 0;
+        let saleLabel    = '';
+
+        if (yr === holdPeriod) {
+          // Sale price based on Year (hold+1) NOI / exit cap
+          const noiSale   = noi1 * Math.pow(1 + rentGrowthPct, holdPeriod);
+          const salePrice = noiSale / exitCapPct;
+          const remBal    = remainingBalance(loanAmount, intRate, amortYears, holdPeriod);
+          const sellCosts = salePrice * 0.02;              // 2% selling costs
+          saleProceeds    = salePrice - remBal - sellCosts;
+          saleLabel       = ' + Sale';
+        }
+
+        const totalCF = cfYr + saleProceeds;
+        cumulativeCF += totalCF;
+
+        cashFlows.push(totalCF);
+
+        tableRows.push({
+          year: yr,
+          noi:  noiYr,
+          ds:   annualDS,
+          cf:   cfYr,
+          sale: saleProceeds,
+          totalCF,
+          cumCF: cumulativeCF,
+          saleRow: yr === holdPeriod
+        });
+      }
+
+      // -------- Equity Multiple --------
+      const totalDistributions = cashFlows.slice(1).reduce((a, b) => a + b, 0);
+      const equityMultiple     = (totalDistributions + equity) / equity;
+      // Simpler form: (equity + all CFs) / equity  =  sum(positive CFs + equity outflow returned) / equity
+      // Actually: equity multiple = total cash received / equity invested
+      const equityMultipleCalc = (equity + totalDistributions) / equity;
+
+      // -------- IRR --------
+      const irrDecimal = calcIRR(cashFlows, 0.10);
+      const irrPct     = isNaN(irrDecimal) ? 'N/A' : fmtPct(irrDecimal * 100, 2);
+
+      // ============================================================
+      //  Render Results
+      // ============================================================
+      const rc = document.getElementById('results-content');
+
+      function resultItem(label, value, highlight = false, colorClass = '') {
+        const cls = highlight ? 'result-item highlight' : 'result-item';
+        return `
+          <div class="${cls}">
+            <div class="result-label">${label}</div>
+            <div class="result-value ${colorClass}">${value}</div>
+          </div>`;
+      }
+
+      rc.innerHTML = `
+        <div class="results-grid">
+          ${resultItem('Gross Potential Income (Annual)', fmtCurrency(gpi))}
+          ${resultItem('Effective Gross Income (After Vacancy)', fmtCurrency(egi))}
+          ${resultItem('Year 1 NOI', fmtCurrency(noi1))}
+          ${resultItem('Going-in Cap Rate', fmtPct(goingInCap * 100, 2))}
+          ${resultItem('Loan Amount', fmtCurrency(loanAmount))}
+          ${resultItem('Annual Debt Service', fmtCurrency(annualDS))}
+          ${resultItem('Equity Invested', fmtCurrency(equity))}
+          ${resultItem('Year 1 Cash-on-Cash Return', fmtPct(coc1 * 100, 2),
+              false, coc1 >= 0 ? 'positive' : 'negative')}
+          ${resultItem('Equity Multiple', equityMultipleCalc.toFixed(2) + 'x', true,
+              equityMultipleCalc >= 1 ? 'positive' : 'negative')}
+          ${resultItem('Estimated IRR', irrPct, true,
+              (!isNaN(irrDecimal) && irrDecimal >= 0) ? 'positive' : 'negative')}
+        </div>
+      `;
+
+      // ============================================================
+      //  Render Year-by-Year Table
+      // ============================================================
+      const tc = document.getElementById('table-content');
+
+      let tableHTML = `
+        <table id="cashflow-table">
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>NOI</th>
+              <th>Debt Service</th>
+              <th>Levered Cash Flow</th>
+              <th>Sale Proceeds</th>
+              <th>Total CF</th>
+              <th>Cumulative CF</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color:#e8e8e8;font-weight:600;">0</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+              <td style="color:#e05252;font-weight:600;">${fmtCurrency(-equity)}</td>
+              <td style="color:#e05252;font-weight:600;">${fmtCurrency(-equity)}</td>
+            </tr>
+      `;
+
+      tableRows.forEach(row => {
+        const rowClass = row.saleRow ? 'sale-row' : '';
+        const cfColor  = row.cf >= 0 ? '' : 'style="color:#e05252;"';
+        const cumColor = row.cumCF >= 0 ? 'style="color:#5cb85c;"' : 'style="color:#e05252;"';
+        const totalColor = row.totalCF >= 0 ? 'style="color:#5cb85c;"' : 'style="color:#e05252;"';
+
+        tableHTML += `
+          <tr class="${rowClass}">
+            <td>${row.year}${row.saleRow ? ' ★' : ''}</td>
+            <td>${fmtCurrency(row.noi)}</td>
+            <td>(${fmtCurrency(row.ds)})</td>
+            <td ${cfColor}>${fmtCurrency(row.cf)}</td>
+            <td>${row.sale > 0 ? fmtCurrency(row.sale) : '&mdash;'}</td>
+            <td ${totalColor}>${fmtCurrency(row.totalCF)}</td>
+            <td ${cumColor}>${fmtCurrency(row.cumCF)}</td>
+          </tr>`;
+      });
+
+      tableHTML += `
+          </tbody>
+        </table>
+        <p style="font-size:0.78rem;color:#4a5a7a;margin-top:12px;text-align:right;">
+          ★ = Sale year. Parentheses indicate negative values. Sale price = Year ${holdPeriod + 1} NOI &divide; Exit Cap Rate. Net proceeds deduct remaining loan balance and 2% selling costs.
+        </p>`;
+
+      tc.innerHTML = tableHTML;
+    }
+  </script>
+
+</body>
+</html>
